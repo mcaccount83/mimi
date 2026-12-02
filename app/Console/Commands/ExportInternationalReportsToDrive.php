@@ -6,13 +6,14 @@ use App\Http\Controllers\GoogleController;
 use App\Models\GoogleDrive;
 use App\Services\ExportService;
 use App\Services\PositionConditionsService;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 
+#[Signature('exports:international-to-drive')]
+#[Description('Generates the international chapter/coordinator CSV exports and uploads them to a date-stamped Google Drive subfolder')]
 class ExportInternationalReportsToDrive extends Command
 {
-    protected $signature = 'exports:international-to-drive';
-    protected $description = 'Generates the international chapter/coordinator CSV exports and uploads them to a date-stamped Google Drive subfolder';
-
     public function handle(
         ExportService $exportService,
         GoogleController $googleController,

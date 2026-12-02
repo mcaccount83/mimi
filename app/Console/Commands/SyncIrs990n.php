@@ -6,17 +6,15 @@ use App\Models\Chapters;
 use App\Models\DocumentsIRS;
 use App\Models\Irs990nFiling;
 use App\Services\PositionConditionsService;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
 
+#[Signature('irs:sync-990n {--dry-run : Preview matches without saving} {--file= : Path to a local copy of the bulk file instead of downloading}')]
+#[Description('Cross-reference chapter EINs against the IRS 990-N e-Postcard bulk data and store all matching filing years')]
 class SyncIrs990n extends Command
 {
-    protected $signature = 'irs:sync-990n
-        {--dry-run : Preview matches without saving}
-        {--file= : Path to a local copy of the bulk file instead of downloading}';
-
-    protected $description = 'Cross-reference chapter EINs against the IRS 990-N e-Postcard bulk data and store all matching filing years';
-
     protected string $bulkDataUrl = 'https://apps.irs.gov/pub/epostcard/data-download-epostcard.zip';
 
     public function __construct(protected PositionConditionsService $positionConditionsService)

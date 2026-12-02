@@ -6,15 +6,16 @@ use App\Models\AdminIRS;
 use App\Models\AdminYear;
 use App\Models\FiscalYear;
 use App\Services\PositionConditionsService;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
+#[Signature('moms:reset-fiscal-year')]
+#[Description('Creates the new fiscal year, admin year, and admin IRS rows.')]
 class ResetFiscalYear extends Command
 {
-    protected $signature = 'moms:reset-fiscal-year';
-    protected $description = 'Creates the new fiscal year, admin year, and admin IRS rows.';
-
     public function handle(PositionConditionsService $positionConditionsService): int
     {
         $currentFiscalYearOptions = $positionConditionsService->getFiscalYearOptions();

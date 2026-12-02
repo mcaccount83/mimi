@@ -3,15 +3,15 @@
 namespace App\Console\Commands;
 
 use App\Services\PaymentReminderService;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
 
+#[Signature('reminders:reregistration')]
+#[Description('Send re-registration reminder emails to chapters due this month')]
 class SendChapterReRegistrationReminders extends Command
 {
-    protected $signature = 'reminders:reregistration';
-
-    protected $description = 'Send re-registration reminder emails to chapters due this month';
-
     public function handle(PaymentReminderService $service): int
     {
         try {
