@@ -7,7 +7,7 @@
             @if(!empty($campaign['sent_date']))
                 <span class="text-muted ms-2">
                     <i class="bi bi-check-circle-fill text-success me-1"></i>
-                    Sent {{ \Carbon\Carbon::parse($campaign['sent_date'])->format('n/j/Y') }}
+                    Sent {{ \Illuminate\Support\Carbon::parse($campaign['sent_date'])->format('n/j/Y') }}
                 </span>
             @else
                 @isset($campaign['previewRoute'])

@@ -54,7 +54,7 @@ class EOYReportController extends Controller implements HasMiddleware
 
     function formatDateForDisplay(?string $date, string $format = 'm/d/Y'): ?string
     {
-        return $date ? \Carbon\Carbon::parse($date)->format($format) : null;
+        return $date ? \Illuminate\Support\Carbon::parse($date)->format($format) : null;
     }
 
     /**
