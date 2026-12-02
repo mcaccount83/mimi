@@ -6,6 +6,6 @@ use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Attributes\Unguarded;
 use Illuminate\Database\Eloquent\Model;
 
-#[Table('bugs', 'id')]
+#[Table(key: 'id')]
 #[Unguarded]
 class Bugs extends Model {}

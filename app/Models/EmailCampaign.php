@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Attributes\Unguarded;
 use Illuminate\Database\Eloquent\Model;
 
-#[Table('email_campaigns', 'id')]
+#[Table(key: 'id')]
 #[Unguarded]
 
 class EmailCampaign extends Model

@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasOneThrough;
 
-#[Table('chapters', 'id')]
+#[Table(key: 'id')]
 #[Unguarded]
 class Chapters extends Model
 {
