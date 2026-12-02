@@ -167,7 +167,7 @@ class EmailCampaignController extends Controller
 
             $mailData[$chDetails->name] = $buildMailData($baseData);
 
-            $campaignMessage = \Illuminate\Support\Facades\View::make(
+            $campaignMessage = view(
                 $viewPartial,
                 ['mailData' => $mailData[$chDetails->name]]
             )->render();
