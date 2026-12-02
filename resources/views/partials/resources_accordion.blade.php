@@ -51,13 +51,13 @@
                                                     {{-- <a href="{{ route($resourceItem->link, ['id' => $chDetails->id]) }}" target="_blank">
                                                         {{ $resourceItem->name }}&nbsp;{{ $resourceItem->version ? '(' . $resourceItem->version . ')' : '' }}
                                                     </a> --}}
-                                                    @if(isset($chDetails))
+                                                    @isset($chDetails)
                                                         <a href="{{ route($resourceItem->link, ['id' => $chDetails->id]) }}" target="_blank">
                                                             {{ $resourceItem->name }}&nbsp;{{ $resourceItem->version ? '(' . $resourceItem->version . ')' : '' }}
                                                         </a>
                                                     @else
                                                         {{ $resourceItem->name }}&nbsp;{{ $resourceItem->version ? '(' . $resourceItem->version . ')' : '' }}
-                                                    @endif
+                                                    @endisset
                                                 @endif
                                             @elseif ($resourceItem->file_type == 1)
                                                 <a href="javascript:void(0)" onclick="openPdfViewer('{{ $resourceItem->file_path }}')">
