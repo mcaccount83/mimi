@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Unguarded;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
-#[Table('payment_logs', 'id')]
+#[Table(key: 'id')]
 #[Unguarded]
 class PaymentLog extends Model
 {

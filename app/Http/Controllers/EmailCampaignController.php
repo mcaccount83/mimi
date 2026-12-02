@@ -62,15 +62,11 @@ class EmailCampaignController extends Controller
         );
         $sampleChapter = $baseQuery['query']->first();
 
-        if (! $sampleChapter) {
-            abort(404, 'No sample chapter available to preview.');
-        }
+        abort_unless($sampleChapter, 404, 'No sample chapter available to preview.');
 
         $mailable = $this->buildCampaignMailable($campaignKey, $sampleChapter, $user, $reportYearOptions, $request);
 
-        if (! $mailable) {
-            abort(404, 'Unknown campaign.');
-        }
+        abort_unless($mailable, 404, 'Unknown campaign.');
 
         return response($mailable->render())->header('Content-Type', 'text/html');
     }
@@ -167,7 +163,7 @@ class EmailCampaignController extends Controller
 
             $mailData[$chDetails->name] = $buildMailData($baseData);
 
-            $campaignMessage = \Illuminate\Support\Facades\View::make(
+            $campaignMessage = view(
                 $viewPartial,
                 ['mailData' => $mailData[$chDetails->name]]
             )->render();

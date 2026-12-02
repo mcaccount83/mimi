@@ -5,15 +5,16 @@ namespace App\Console\Commands;
 use App\Models\AdminReport;
 use App\Models\FiscalYear;
 use App\Services\PositionConditionsService;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
+#[Signature('moms:reset-report-year')]
+#[Description('Creates the new report year.')]
 class ResetReportYear extends Command
 {
-    protected $signature = 'moms:reset-report-year';
-    protected $description = 'Creates the new report year.';
-
     public function handle(PositionConditionsService $positionConditionsService): int
     {
         $fiscalYearOptions = $positionConditionsService->getFiscalYearOptions();

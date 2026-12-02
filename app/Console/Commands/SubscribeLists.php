@@ -2,18 +2,19 @@
 
 namespace App\Console\Commands;
 
-use App\Models\AdminYear;
 use App\Http\Controllers\ForumSubscriptionController;
+use App\Models\AdminYear;
 use App\Services\PositionConditionsService;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
+#[Signature('moms:subscribe-lists')]
+#[Description('Subscribes the new board to the board list and public announcements.')]
 class SubscribeLists extends Command
 {
-    protected $signature = 'moms:subscribe-lists';
-    protected $description = 'Subscribes the new board to the board list and public announcements.';
-
     public function handle(
         PositionConditionsService $positionConditionsService,
         ForumSubscriptionController $forumSubscriptionController

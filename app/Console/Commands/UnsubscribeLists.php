@@ -2,19 +2,20 @@
 
 namespace App\Console\Commands;
 
-use App\Models\AdminYear;
 use App\Http\Controllers\ForumSubscriptionController;
 use App\Http\Controllers\TechReportController;
+use App\Models\AdminYear;
 use App\Services\PositionConditionsService;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
+#[Signature('moms:unsubscribe-lists')]
+#[Description('Unsubscribes the outgoing board from the board list and public announcements.')]
 class UnsubscribeLists extends Command
 {
-    protected $signature = 'moms:unsubscribe-lists';
-    protected $description = 'Unsubscribes the outgoing board from the board list and public announcements.';
-
     public function handle(
         PositionConditionsService $positionConditionsService,
         ForumSubscriptionController $forumSubscriptionController,

@@ -5,15 +5,16 @@ namespace App\Console\Commands;
 use App\Enums\UserStatusEnum;
 use App\Mail\ForumDailyDigest;
 use App\Models\User;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Mail;
 use TeamTeaTime\Forum\Models\Thread;
 
+#[Signature('forum:send-daily-digest')]
+#[Description('Send daily digest emails to subscribers who prefer a daily summary over immediate notifications')]
 class SendForumDailyDigest extends Command
 {
-    protected $signature = 'forum:send-daily-digest';
-    protected $description = 'Send daily digest emails to subscribers who prefer a daily summary over immediate notifications';
-
     public function handle(): void
     {
         $users = User::where('is_active', UserStatusEnum::ACTIVE)

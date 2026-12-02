@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Unguarded;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Table('financial_report_awards_badges', 'id')]
+#[Table(key: 'id')]
 #[Unguarded]
 class FinancialReportAwardsBadges extends Model
 {
