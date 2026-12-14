@@ -467,7 +467,7 @@ class ExportService
             'Pres Name' => ($PresDetails && $PresDetails->first_name) ? $PresDetails->first_name.' '.$PresDetails->last_name : '',
             'Pres Address' => $PresDetails->street_address ?? '',
             'Pres City' => $PresDetails->city ?? '',
-            'Pres State' => $PresDetails->state->state_short_name ?? '',
+            'Pres State' => $PresDetails->state?->state_short_name ?? '',
             'Pres Zip' => $PresDetails->zip ?? '',
             'Pres Phone' => $PresDetails->phone ?? '',
             'Pres Email' => $PresDetails->email ?? '',

@@ -260,7 +260,7 @@ function copyAddressAndOpen(e, el) {
     const address = @json(
         $chDetails->pendingPresident->street_address . ', ' .
         $chDetails->pendingPresident->city . ', ' .
-        $PresDetails->state->state_short_name . ' ' .
+        $PresDetails->state?->state_short_name . ' ' .
         $chDetails->pendingPresident->zip
     );
 

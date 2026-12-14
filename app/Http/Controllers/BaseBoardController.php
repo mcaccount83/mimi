@@ -177,6 +177,13 @@ class BaseBoardController extends Controller
         }
     }
 
+    private function defaultBoardMember(): object
+    {
+        return (object) ['id' => null, 'first_name' => '', 'last_name' => '', 'email' => '', 'street_address' => '', 'city' => '',
+            'zip' => '', 'phone' => '', 'state_id' => '', 'country_id' => '', 'user_id' => '',
+            'state' => null, 'country' => null, 'user' => null];
+    }
+
     /**
      * Board Details Base Query for all active chapters
      */
@@ -186,7 +193,7 @@ class BaseBoardController extends Controller
 
         $boards = $chDetails->boards()->with(['state', 'country', 'user'])->get();
         $bdDetails = $boards->groupBy('board_position_id');
-        $defaultBoardMember = (object) ['id' => null, 'first_name' => '', 'last_name' => '', 'email' => '', 'street_address' => '', 'city' => '', 'zip' => '', 'phone' => '', 'state_id' => '', 'country_id' => '', 'user_id' => ''];
+        $defaultBoardMember = $this->defaultBoardMember();
 
         // Fetch board details using BoardPosition constants
         $PresDetails = $bdDetails->get(BoardPosition::PRES, collect([$defaultBoardMember]))->first();
@@ -209,7 +216,7 @@ class BaseBoardController extends Controller
         $chDisbanded = $chDetails->disbandCheck;
         $bdDisbanded = $chDetails->boardsDisbanded()->with(['state', 'country', 'user'])->get();
         $bdDisbandedDetails = $bdDisbanded->groupBy('board_position_id');
-        $defaultDisbandedBoardMember = (object) ['id' => null, 'first_name' => '', 'last_name' => '', 'email' => '', 'street_address' => '', 'city' => '', 'zip' => '', 'phone' => '', 'state_id' => '', 'country_id' => '', 'user_id' => ''];
+        $defaultDisbandedBoardMember = $this->defaultBoardMember();
 
         // Fetch board details using BoardPosition constants
         $PresDetails = $bdDisbandedDetails->get(BoardPosition::PRES, collect([$defaultDisbandedBoardMember]))->first();
@@ -231,7 +238,7 @@ class BaseBoardController extends Controller
 
         $bdIncoming = $chDetails->boardsIncoming()->with('state', 'country', 'user')->get();
         $bdIncomingDetails = $bdIncoming->groupBy('board_position_id');
-        $defaultIncomingBoardMember = (object) ['id' => null, 'first_name' => '', 'last_name' => '', 'email' => '', 'street_address' => '', 'city' => '', 'zip' => '', 'phone' => '', 'state_id' => '', 'country_id' => '', 'user_id' => ''];
+        $defaultIncomingBoardMember = $this->defaultBoardMember();
 
         // Fetch board details using BoardPosition constants
         $PresDetails = $bdIncomingDetails->get(BoardPosition::PRES, collect([$defaultIncomingBoardMember]))->first();
@@ -254,7 +261,7 @@ class BaseBoardController extends Controller
 
         $bdPending = $chDetails->boardsPending()->with('state', 'country', 'user')->get();
         $bdPendingDetails = $bdPending->groupBy('board_position_id');
-        $defaultPendingBoardMember = (object) ['id' => null, 'first_name' => '', 'last_name' => '', 'email' => '', 'street_address' => '', 'city' => '', 'zip' => '', 'phone' => '', 'state_id' => '', 'country_id' => '', 'user_id' => ''];
+        $defaultPendingBoardMember = $this->defaultBoardMember();
 
         // Fetch board details using BoardPosition constants
         $PresDetails = $bdPendingDetails->get(BoardPosition::PRES, collect([$defaultPendingBoardMember]))->first();

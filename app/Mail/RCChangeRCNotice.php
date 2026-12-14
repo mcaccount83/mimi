@@ -17,7 +17,7 @@ class RCChangeRCNotice extends BaseMailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: "Menoring Coordinator Change | {$this->mailData['cdName']}",
+            subject: "Mentoring Coordinator Change | {$this->mailData['cdName']}",
         );
     }
 

@@ -18,7 +18,7 @@ week of submitting your application, please reach out to them directly as someti
 - After your chapter has moved to ACTIVE status you'll see your MIMI options change to allow more access and
 information, but your login credentials will remain the same.
 
-Log into MIMI: [http://momsclub.org/mimi](http://momsclub.org/mimi)
+Log into MIMI: [http://momsclub.org/mimi](http://momsclub.org/mimi)<br>
 Return to the Main Website: [http://momsclub.org](http://momsclub.org)
 
 **MCL,**<br>

@@ -25,6 +25,7 @@ use App\Models\CoordinatorApplication;
 use App\Models\Coordinators;
 use App\Models\Country;
 use App\Models\FiscalYear;
+use App\Models\ForumCategorySubscription;
 use App\Models\GrantRequest;
 use App\Models\InquiryApplication;
 use App\Models\Month;
@@ -588,7 +589,7 @@ class PublicController extends Controller
         $shortDescription = 'Donation';
         $transactionType = 'authCaptureTransaction';
         $name = 'N/A';   // display value for invoice/notification
-        $confId = 'N/A';   // display value for invoice/notification
+        $confId = null;   // public donations aren't tied to a conference
 
         $shippingFirst = $input['ship_fname'];
         $shippingLast = $input['ship_lname'];
@@ -1211,63 +1212,28 @@ class PublicController extends Controller
         return view('public.grantlist')->with($data);
     }
 
-    // public function saveGratList(Request $request)
-    // {
-    //     // $googleDrive = GoogleDrive::where('name', 'grant_uploads')->first();
-    //     // $sharedDriveId = $googleDrive->folder_id;
+    public function showUnsubscribeConfirm(Request $request): View
+    {
+        $email = $request->query('email');
 
-    //     $result = $this->generateGrantList();
-    //     $pdf = $result['pdf'];
-    //     $name = $result['filename'];
+        return view('public.unsubscribe', [
+            'email' => $email,
+            'actionUrl' => ForumCategorySubscription::unsubscribeUrl($email),
+        ]);
+    }
 
-    //     $pdfPath = storage_path('app/pdf_reports/'.$name);
+    public function updateUnsubscribe(Request $request): RedirectResponse
+    {
+        $email = $request->query('email');
 
-    //     if (!file_exists(dirname($pdfPath))) {
-    //     mkdir(dirname($pdfPath), 0775, true);
-    // }
-    //     $pdf->save($pdfPath);
-    //     $filename = basename($pdfPath);
-    //     $mimetype = 'application/pdf';
-    //     $filecontent = file_get_contents($pdfPath);
+        ForumCategorySubscription::whereIn('user_id', User::where('email', $email)->select('id'))
+            ->delete();
 
-    //     return $pdfPath;  // Return the full local stored path
-    // }
+        return redirect()->route('public.unsubscribed');
+    }
 
-    // public function generateGrantList()
-    // {
-    //     $grantList = GrantRequest::with('chapters', 'chapterstate')
-    //         ->where('grant_approved', '1')
-    //         ->orderBy('completed_at')
-    //         ->get();
-
-    //         // Calculate total lifetime grants
-    //     $totalLifetimeGrants = $grantList->sum('amount_awarded');
-
-    //     // Group grants by fiscal year
-    //     $grantsByFiscalYear = $grantList->groupBy(function($grant) {
-    //         $date = \Carbon\Carbon::parse($grant->completed_at);
-    //         // Fiscal year runs July 1 - June 30
-    //         // If month is July(6) or later, fiscal year starts this year
-    //         // If month is before July, fiscal year started last year
-    //         if ($date->month >= 7) {
-    //             return $date->year . '-' . ($date->year + 1);
-    //         } else {
-    //             return ($date->year - 1) . '-' . $date->year;
-    //         }
-    //     // })->sortKeysDesc(); // Sort fiscal years descending (newest first)
-    //     })->sortKeys(); // Sort fiscal years (oldest first)
-
-    //     $pdfData =[
-    //         'grantsByFiscalYear' => $grantsByFiscalYear, 'totalLifetimeGrants' => $totalLifetimeGrants,
-    //     ];
-
-    //     $pdf = Pdf::loadView('pdf.grantlist', $pdfData);
-
-    //     $filename = 'GrantList.pdf';
-
-    //     // if ($streamResponse) {
-    //         return $pdf->stream($filename, ['Attachment' => 0]);
-    //     // }
-    // }
-
+    public function showUnsubscribed(): View
+    {
+        return view('public.unsubscribed');
+    }
 }

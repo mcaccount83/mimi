@@ -3,6 +3,7 @@
 namespace App\Listeners;
 
 use App\Enums\UserStatusEnum;
+use App\Enums\UserTypeEnum;
 use App\Mail\ForumBroadcastSummary;
 use App\Mail\ForumNewPost;
 use App\Mail\ForumPendingApproval;
@@ -148,7 +149,8 @@ class ForumEventSubscriber
 
         foreach ($usersToNotify->chunk(25) as $userBatch) {
             foreach ($userBatch as $user) {
-                $mailable = new ForumNewPost($post, $thread, $category, $authorNameWithPosition, $type);
+                // $mailable = new ForumNewPost($post, $thread, $category, $authorNameWithPosition, $type);
+                $mailable = new ForumNewPost($post, $thread, $category, $authorNameWithPosition, $user->email, $type);
                 Mail::to($user->email)->later(now()->addSeconds($delay), $mailable);
                 $delay += 3;
             }
@@ -185,19 +187,17 @@ class ForumEventSubscriber
             $query->where('category_id', $categoryId)
                 ->where('notification_frequency', 'immediate');
         })
-            ->where('is_active', UserStatusEnum::ACTIVE)
-            ->get();
-    }
-    // private function getUsersToNotify(Thread $thread)
-    // {
-    //     $categoryId = $thread->category_id;
+        ->whereIn('type_id', [UserTypeEnum::BOARD, UserTypeEnum::COORD])
+        ->where('is_active', UserStatusEnum::ACTIVE)
+        ->get();
 
-    //     return User::whereHas('categorySubscriptions', function ($query) use ($categoryId) {
-    //         $query->where('category_id', $categoryId);
-    //     })
-    //         ->where('is_active', UserStatusEnum::ACTIVE)
-    //         ->get();
-    // }
+        // return User::whereHas('categorySubscriptions', function ($query) use ($categoryId) {
+        //     $query->where('category_id', $categoryId)
+        //         ->where('notification_frequency', 'immediate');
+        // })
+        //     ->where('is_active', UserStatusEnum::ACTIVE)
+        //     ->get();
+    }
 
     /**
      * Register the listeners for the subscriber.
@@ -213,55 +213,3 @@ class ForumEventSubscriber
         ];
     }
 }
-
-
-
-    // public function handleNewPost(UserCreatedPost $event)
-    // {
-    //     $post = $event->post;
-    //     if (is_null($post->approved_at)) {
-    //         return;
-    //     }
-
-    //     $thread = $post->thread;
-    //     $category = $thread->category;
-    //     $author = $post->author;
-    //     $authorNameWithPosition = $author ? $author->authorNameForDisplay($category->id) : 'Unknown Author';
-    //     $usersToNotify = $this->getUsersToNotify($thread);
-
-    //     $this->sendForumBroadcast(
-    //         $usersToNotify,
-    //         fn ($user) => new ForumNewPost($post, $thread, $category, $authorNameWithPosition),
-    //         "{$category->title} | RE:{$thread->title}",
-    //         $usersToNotify->count(),
-    //         $post,
-    //         $thread,
-    //         $category,
-    //         $authorNameWithPosition
-    //     );
-    // }
-
-    // public function handleNewThread(UserCreatedThread $event)
-    // {
-    //     $thread = $event->thread;
-    //     if (is_null($thread->firstPost?->approved_at)) {
-    //         return;
-    //     }
-
-    //     $post = $thread->firstPost;
-    //     $category = $thread->category;
-    //     $author = $thread->author;
-    //     $authorNameWithPosition = $author ? $author->authorNameForDisplay($category->id) : 'Unknown Author';
-    //     $usersToNotify = $this->getUsersToNotify($thread);
-
-    //     $this->sendForumBroadcast(
-    //         $usersToNotify,
-    //         fn ($user) => new ForumNewPost($post, $thread, $category, $authorNameWithPosition),
-    //         "{$category->title} | RE:{$thread->title}",
-    //         $usersToNotify->count(),
-    //         $post,
-    //         $thread,
-    //         $category,
-    //         $authorNameWithPosition
-    //     );
-    // }

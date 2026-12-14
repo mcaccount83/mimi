@@ -7,7 +7,7 @@
     <br>
     {{$PresDetails->street_address}}
     <br>
-    {{$PresDetails->city}},{{$PresDetails->state->state_short_name}}&nbsp;{{$PresDetails->zip}}
+    {{$PresDetails->city}},{{$PresDetails->state?->state_short_name}}&nbsp;{{$PresDetails->zip}}
         <br>
-    {{$PresDetails->country->short_name}}
+    {{$PresDetails->country?->short_name}}
 </div>

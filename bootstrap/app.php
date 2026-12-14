@@ -6,6 +6,7 @@ use App\Http\Middleware\CoordinatorListAccessPMiddleware;
 use App\Http\Middleware\CoordinatorListAccessTMiddleware;
 use App\Http\Middleware\HandlePageExpired;
 use App\Http\Middleware\PreventBackHistory;
+use App\Logging\RedactSensitiveData;
 use App\Providers\AppServiceProvider;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -39,16 +40,19 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        $exceptions->reportable(function (Throwable $e) {
-            $context = [
-                'url' => request()->fullUrl(),
-                'method' => request()->method(),
-                'user' => Auth::id() ?? 'guest',
-                'input' => collect(request()->all())->except(['password'])->toArray(),
-                'referrer' => request()->headers->get('referer'),
-                'trace' => $e->getTraceAsString(),
-            ];
+    // Keep card fields out of the session "old input" on validation errors
+    $exceptions->dontFlash(['card_number', 'cvv', 'expiration_date']);
 
-            Log::error($e->getMessage(), $context);
-        });
-    })->create();
+    $exceptions->reportable(function (Throwable $e) {
+        $context = [
+            'url' => request()->fullUrl(),
+            'method' => request()->method(),
+            'user' => Auth::id() ?? 'guest',
+            'input' => request()->except(RedactSensitiveData::KEYS),
+            'referrer' => request()->headers->get('referer'),
+            'trace' => $e->getTraceAsString(),
+        ];
+
+        Log::error($e->getMessage(), $context);
+    });
+})->create();

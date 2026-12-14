@@ -14,7 +14,7 @@
 View Thread
 @endcomponent
 
-To stop receiving emails of new posts/replies: Log into your MIMI account, navigate to "Update Profile"
-and "Unsubscribe" from the appropriate list.
+To stop receiving these emails, [unsubscribe from all forum lists]({{ $unsubscribeUrl }}),
+or log into MIMI and manage individual lists under "Update Profile."
 @endcomponent
 

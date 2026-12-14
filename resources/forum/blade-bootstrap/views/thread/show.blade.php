@@ -342,6 +342,9 @@
         @endcan
     @endif
 
+
+    
+
     <style>
     .thread-badges .badge
     {

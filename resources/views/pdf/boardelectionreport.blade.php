@@ -30,7 +30,7 @@
              <tr><td>Boundaries:</td>
                     <td>{{ $pdfData['chapterBoundaries'] }}</td></tr>
            <tr><td>Are your listed boundaries correct?</td>
-           <td><strong>{{ $pdfData ['boundary_issues'] == 1 ? 'YES' : 'NO' }} </strong></td></tr>     
+           <td><strong>{{ $pdfData ['boundary_issues'] == 1 ? 'YES' : 'NO' }} </strong></td></tr>
             @if ($pdfData['boundary_issues'] != 1)
             <tr><td>Please indicate which part of the Boundaries not NOT match our records:</td>
                 <td>{{ $pdfData['boundary_issue_notes'] }}</td></tr>
@@ -50,8 +50,8 @@
             <tr><td>&nbsp;&nbsp;&nbsp;</td><td>@mailto($PresDetails->email)</td><tr>
             <tr><td>&nbsp;&nbsp;&nbsp;</td><td>@tel($PresDetails->phone)</td><tr>
             <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->street_address}}</td><tr>
-            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->city}},{{$PresDetails->state->state_short_name}}&nbsp;{{$PresDetails->zip}}</td><tr>
-            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->country->short_name}}</td><tr>
+            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->city}},{{$PresDetails->state?->state_short_name}}&nbsp;{{$PresDetails->zip}}</td><tr>
+            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->country?->short_name}}</td><tr>
         </tbody>
     </table>
     <br>
@@ -61,8 +61,8 @@
             <tr><td>&nbsp;&nbsp;&nbsp;</td><td>@mailto($PresDetails->email)</td><tr>
             <tr><td>&nbsp;&nbsp;&nbsp;</td><td>@tel($PresDetails->phone)</td><tr>
             <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->street_address}}</td><tr>
-            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->city}},{{$PresDetails->state->state_short_name}}&nbsp;{{$PresDetails->zip}}</td><tr>
-            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->country->short_name}}</td><tr>
+            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->city}},{{$PresDetails->state?->state_short_name}}&nbsp;{{$PresDetails->zip}}</td><tr>
+            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->country?->short_name}}</td><tr>
         </tbody>
     </table>
     <br>
@@ -72,8 +72,8 @@
             <tr><td>&nbsp;&nbsp;&nbsp;</td><td>@mailto($PresDetails->email)</td><tr>
             <tr><td>&nbsp;&nbsp;&nbsp;</td><td>@tel($PresDetails->phone)</td><tr>
             <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->street_address}}</td><tr>
-            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->city}},{{$PresDetails->state->state_short_name}}&nbsp;{{$PresDetails->zip}}</td><tr>
-            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->country->short_name}}</td><tr>
+            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->city}},{{$PresDetails->state?->state_short_name}}&nbsp;{{$PresDetails->zip}}</td><tr>
+            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->country?->short_name}}</td><tr>
         </tbody>
     </table>
     <br>
@@ -83,8 +83,8 @@
             <tr><td>&nbsp;&nbsp;&nbsp;</td><td>@mailto($PresDetails->email)</td><tr>
             <tr><td>&nbsp;&nbsp;&nbsp;</td><td>@tel($PresDetails->phone)</td><tr>
             <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->street_address}}</td><tr>
-            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->city}},{{$PresDetails->state->state_short_name}}&nbsp;{{$PresDetails->zip}}</td><tr>
-            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->country->short_name}}</td><tr>
+            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->city}},{{$PresDetails->state?->state_short_name}}&nbsp;{{$PresDetails->zip}}</td><tr>
+            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->country?->short_name}}</td><tr>
         </tbody>
     </table>
     <br>
@@ -94,12 +94,12 @@
             <tr><td>&nbsp;&nbsp;&nbsp;</td><td>@mailto($PresDetails->email)</td><tr>
             <tr><td>&nbsp;&nbsp;&nbsp;</td><td>@tel($PresDetails->phone)</td><tr>
             <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->street_address}}</td><tr>
-            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->city}},{{$PresDetails->state->state_short_name}}&nbsp;{{$PresDetails->zip}}</td><tr>
-            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->country->short_name}}</td><tr>
+            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->city}},{{$PresDetails->state?->state_short_name}}&nbsp;{{$PresDetails->zip}}</td><tr>
+            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->country?->short_name}}</td><tr>
         </tbody>
     </table>
     <br>
-    
+
     <div class="keep-together" style="page-break-inside: avoid;">
     <hr>
     <b>INCOMING BOARD MEMBERS</b>
@@ -111,8 +111,8 @@
             <tr><td>&nbsp;&nbsp;&nbsp;</td><td>@mailto($PresDetails->email)</td><tr>
             <tr><td>&nbsp;&nbsp;&nbsp;</td><td>@tel($PresDetails->phone)</td><tr>
             <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->street_address}}</td><tr>
-            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->city}},{{$PresDetails->state->state_short_name}}&nbsp;{{$PresDetails->zip}}</td><tr>
-            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->country->short_name}}</td><tr>
+            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->city}},{{$PresDetails->state?->state_short_name}}&nbsp;{{$PresDetails->zip}}</td><tr>
+            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->country?->short_name}}</td><tr>
         </tbody>
     </table>
     <br>
@@ -122,8 +122,8 @@
             <tr><td>&nbsp;&nbsp;&nbsp;</td><td>@mailto($PresDetails->email)</td><tr>
             <tr><td>&nbsp;&nbsp;&nbsp;</td><td>@tel($PresDetails->phone)</td><tr>
             <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->street_address}}</td><tr>
-            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->city}},{{$PresDetails->state->state_short_name}}&nbsp;{{$PresDetails->zip}}</td><tr>
-            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->country->short_name}}</td><tr>
+            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->city}},{{$PresDetails->state?->state_short_name}}&nbsp;{{$PresDetails->zip}}</td><tr>
+            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->country?->short_name}}</td><tr>
         </tbody>
     </table>
     <br>
@@ -133,8 +133,8 @@
             <tr><td>&nbsp;&nbsp;&nbsp;</td><td>@mailto($PresDetails->email)</td><tr>
             <tr><td>&nbsp;&nbsp;&nbsp;</td><td>@tel($PresDetails->phone)</td><tr>
             <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->street_address}}</td><tr>
-            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->city}},{{$PresDetails->state->state_short_name}}&nbsp;{{$PresDetails->zip}}</td><tr>
-            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->country->short_name}}</td><tr>
+            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->city}},{{$PresDetails->state?->state_short_name}}&nbsp;{{$PresDetails->zip}}</td><tr>
+            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->country?->short_name}}</td><tr>
         </tbody>
     </table>
     <br>
@@ -144,8 +144,8 @@
             <tr><td>&nbsp;&nbsp;&nbsp;</td><td>@mailto($PresDetails->email)</td><tr>
             <tr><td>&nbsp;&nbsp;&nbsp;</td><td>@tel($PresDetails->phone)</td><tr>
             <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->street_address}}</td><tr>
-            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->city}},{{$PresDetails->state->state_short_name}}&nbsp;{{$PresDetails->zip}}</td><tr>
-            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->country->short_name}}</td><tr>
+            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->city}},{{$PresDetails->state?->state_short_name}}&nbsp;{{$PresDetails->zip}}</td><tr>
+            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->country?->short_name}}</td><tr>
         </tbody>
     </table>
     <br>
@@ -155,8 +155,8 @@
             <tr><td>&nbsp;&nbsp;&nbsp;</td><td>@mailto($PresDetails->email)</td><tr>
             <tr><td>&nbsp;&nbsp;&nbsp;</td><td>@tel($PresDetails->phone)</td><tr>
             <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->street_address}}</td><tr>
-            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->city}},{{$PresDetails->state->state_short_name}}&nbsp;{{$PresDetails->zip}}</td><tr>
-            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->country->short_name}}</td><tr>
+            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->city}},{{$PresDetails->state?->state_short_name}}&nbsp;{{$PresDetails->zip}}</td><tr>
+            <tr><td>&nbsp;&nbsp;&nbsp;</td><td>{{$PresDetails->country?->short_name}}</td><tr>
         </tbody>
     </table>
     <br>
@@ -171,7 +171,7 @@
              <tr><td>Boundaries:</td>
                     <td>{{ $pdfData['chapterBoundaries'] }}</td></tr>
            <tr><td>Are your listed boundaries correct?</td>
-           <td><strong>{{ $pdfData ['boundary_issues'] == 1 ? 'YES' : 'NO' }} </strong></td></tr>     
+           <td><strong>{{ $pdfData ['boundary_issues'] == 1 ? 'YES' : 'NO' }} </strong></td></tr>
             @if ($pdfData['boundary_issues'] != 1)
             <tr><td>Please indicate which part of the Boundaries not NOT match our records:</td>
                 <td>{{ $pdfData['boundary_issue_notes'] }}</td></tr>
@@ -179,7 +179,7 @@
             </tbody>
         </table>
     <br>
-    
+
     <div class="keep-together" style="page-break-inside: avoid;">
     <hr>
     <b>SUBMISSION INFORMATION</b>

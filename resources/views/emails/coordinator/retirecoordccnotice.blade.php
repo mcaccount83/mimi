@@ -3,7 +3,7 @@
 
 The following coordinator has been marked as retired in MIMI in {{ $mailData['userConfName'] }}.
 
-{{ $mailData['cdName'] }}
+{{ $mailData['cdName'] }}<br>
 {{ $mailData['cdEmail'] }}
 
 Please suspend the coordinator's momsclub.org email address.

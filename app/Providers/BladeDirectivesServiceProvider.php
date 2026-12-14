@@ -58,7 +58,7 @@ class BladeDirectivesServiceProvider extends ServiceProvider
 
         // Email Hyperlink: @mailto($MVPDetails->email)
         Blade::directive('mailto', function ($expression) {
-            return "<?php echo !empty($expression) ? '<a href=\"mailto:' . $expression . '\">' . $expression . '</a>' : ''; ?>";
+            return "<?php echo !empty($expression) ? '<a href=\"mailto:' . $expression . '\">' . $expression . '</a>' : ''; ?>\n";
         });
 
         // URL Hyperlink: @formatUrl($chapter->website_url)

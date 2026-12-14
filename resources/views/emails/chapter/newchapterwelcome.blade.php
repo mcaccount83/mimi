@@ -22,7 +22,7 @@ In the meantime, below are some "Next Steps" to consider as you get started with
 All MOMS Club chapters have an International Coordinator assigned to help them. She is there for anything that you need! Any questions
 you have or good news you want to share -- talk to her, she loves to hear from you!
 
-{{ $mailData['pcName'] }}
+{{ $mailData['pcName'] }}<br>
 @mailto($mailData['pcEmail'])
 
 ---
@@ -33,8 +33,8 @@ MIMI is where important information about your chapter is held. When logged in y
 contact information, add additional board members, pay your annual re-registration dues, link your website, see who your Coordinators
 are, find additional resources and more. Always keep your information up to date in MIMI as that is our official record of your chapter.
 
-[https://momsclub.org/mimi/login](https://momsclub.org/mimi/login)
-Username: {{ $mailData['presEmail'] }}
+[https://momsclub.org/mimi/login](https://momsclub.org/mimi/login)<br>
+Username: {{ $mailData['presEmail'] }}<br>
 Password: TempPass4You
 
 ---

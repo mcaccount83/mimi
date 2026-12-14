@@ -13,7 +13,6 @@ use App\Models\BoardsOutgoing;
 use App\Models\BoardsPending;
 use App\Models\Chapters;
 use App\Models\Coordinators;
-use App\Models\ForumCategorySubscription;
 use App\Models\User;
 use App\Models\UserStatus;
 use App\Models\UserType;
@@ -698,26 +697,19 @@ class UserReportController extends Controller implements HasMiddleware
         return view('coordinators.userreports.disbandedboard')->with($data);
     }
 
-
-
-
     public function showSubscribeList(): View
     {
-        $disbandedList = User::where('is_active', UserStatusEnum::ACTIVE)
+        $subscribeList = User::with('categorySubscriptions')
+            ->whereHas('categorySubscriptions')
             ->where(function ($query) {
-                $query->where('type_id', UserTypeEnum::BOARD)
-                    ->orWhere('type_id', UserTypeEnum::COORD);
+                $query->whereNotIn('type_id', [UserTypeEnum::BOARD, UserTypeEnum::COORD])
+                    ->orWhere('is_active', 0);
             })
-            ->where()
             ->get();
 
-        $countList = count($disbandedList);
-        $data = ['countList' => $countList, 'disbandedList' => $disbandedList];
+        $countList = count($subscribeList);
+        $data = ['countList' => $countList, 'subscribeList' => $subscribeList];
 
-        return view('coordinators.userreports.disbandedboard')->with($data);
+        return view('coordinators.userreports.subscribelist')->with($data);
     }
-
-
-
-
 }

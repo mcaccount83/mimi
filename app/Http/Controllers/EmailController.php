@@ -79,6 +79,10 @@ class EmailController extends Controller implements HasMiddleware
 
         $input = $request->all();
         $chapterId = $input['chapterId'];
+
+        $input['boundaryDetails'] = preg_replace('/\s*style="[^"]*"/i', '', $input['boundaryDetails'] ?? '');
+        $input['nameDetails'] = preg_replace('/\s*style="[^"]*"/i', '', $input['nameDetails'] ?? '');
+
         $boundaryDetails = $input['boundaryDetails'];
         $nameDetails = $input['nameDetails'];
 
@@ -123,11 +127,11 @@ class EmailController extends Controller implements HasMiddleware
 
             $message = 'Something went wrong, Please try again.';
 
-            return response()->json([
+               return response()->json([
                 'status' => 'error',
                 'message' => $message,
                 'redirect' => route('chapters.chaplist'),
-            ]);
+            ], 500);
         } finally {
             DB::disconnect();
         }

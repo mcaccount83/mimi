@@ -367,6 +367,35 @@ class BaseChapterController extends Controller
     }
 
     /**
+     * Route to correct board details table based on active status
+     */
+    public function getBoardDetailsByStatus(int $chId, int $activeStatus)
+    {
+        switch ($activeStatus) {
+            case 0: // Zapped/Disbanded
+                return $this->getDisbandedBoardDetails($chId);
+
+            case 1: // Active
+                return $this->getActiveBoardDetails($chId);
+
+            case 2: // Pending
+            case 3: // Not Approved
+                return $this->getPendingBoardDetails($chId);
+
+            default:
+                // Fallback to active board details
+                return $this->getActiveBoardDetails($chId);
+        }
+    }
+
+    private function defaultBoardMember(): object
+    {
+        return (object) ['id' => null, 'first_name' => '', 'last_name' => '', 'email' => '', 'street_address' => '', 'city' => '',
+            'zip' => '', 'phone' => '', 'state_id' => '', 'country_id' => '', 'user_id' => '',
+            'state' => null, 'country' => null, 'user' => null];
+    }
+
+    /**
      * Board Details Base Query for all active chapters
      */
     public function getActiveBoardDetails(int $chId)
@@ -375,7 +404,7 @@ class BaseChapterController extends Controller
 
         $boards = $chDetails->boards()->with(['state', 'country'])->get();
         $bdDetails = $boards->groupBy('board_position_id');
-        $defaultBoardMember = (object) ['id' => null, 'first_name' => '', 'last_name' => '', 'email' => '', 'street_address' => '', 'city' => '', 'zip' => '', 'phone' => '', 'state_id' => '', 'country_id' => '', 'user_id' => ''];
+        $defaultBoardMember = $this->defaultBoardMember();
 
         // Fetch board details using BoardPosition constants
         $PresDetails = $bdDetails->get(BoardPosition::PRES, collect([$defaultBoardMember]))->first();
@@ -398,7 +427,7 @@ class BaseChapterController extends Controller
         $chDisbanded = $chDetails->disbandCheck;
         $bdDisbanded = $chDetails->boardsDisbanded()->with(['state', 'country'])->get();
         $bdDisbandedDetails = $bdDisbanded->groupBy('board_position_id');
-        $defaultDisbandedBoardMember = (object) ['id' => null, 'first_name' => '', 'last_name' => '', 'email' => '', 'street_address' => '', 'city' => '', 'zip' => '', 'phone' => '', 'state_id' => '', 'country_id' => '', 'user_id' => ''];
+        $defaultDisbandedBoardMember = $this->defaultBoardMember();
 
         // Fetch board details using BoardPosition constants
         $PresDetails = $bdDisbandedDetails->get(BoardPosition::PRES, collect([$defaultDisbandedBoardMember]))->first();
@@ -420,7 +449,7 @@ class BaseChapterController extends Controller
 
         $bdIncoming = $chDetails->boardsIncoming()->with('state', 'country')->get();
         $bdIncomingDetails = $bdIncoming->groupBy('board_position_id');
-        $defaultIncomingBoardMember = (object) ['id' => null, 'first_name' => '', 'last_name' => '', 'email' => '', 'street_address' => '', 'city' => '', 'zip' => '', 'phone' => '', 'state_id' => '', 'country_id' => '', 'user_id' => ''];
+        $defaultIncomingBoardMember = $this->defaultBoardMember();
 
         // Fetch board details using BoardPosition constants
         $PresDetails = $bdIncomingDetails->get(BoardPosition::PRES, collect([$defaultIncomingBoardMember]))->first();
@@ -442,7 +471,7 @@ class BaseChapterController extends Controller
 
         $bdPending = $chDetails->boardsPending()->with('state', 'country')->get();
         $bdPendingDetails = $bdPending->groupBy('board_position_id');
-        $defaultPendingBoardMember = (object) ['id' => null, 'first_name' => '', 'last_name' => '', 'email' => '', 'street_address' => '', 'city' => '', 'zip' => '', 'phone' => '', 'state_id' => '', 'country_id' => '', 'user_id' => ''];
+        $defaultPendingBoardMember = $this->defaultBoardMember();
 
         // Fetch board details using BoardPosition constants
         $PresDetails = $bdPendingDetails->get(BoardPosition::PRES, collect([$defaultPendingBoardMember]))->first();
@@ -479,12 +508,14 @@ class BaseChapterController extends Controller
         ])->whereIn('id', $chapterIds)->get()->keyBy('id');
 
         $result = [];
-        $default = (object) [
-            'id' => null, 'first_name' => '', 'last_name' => '', 'email' => '',
-            'street_address' => '', 'city' => '', 'zip' => '', 'phone' => '',
-            'state_id' => '', 'country_id' => '', 'user_id' => '',
-            'state' => (object) ['state_short_name' => ''],
-        ];
+        // $default = (object) [
+        //     'id' => null, 'first_name' => '', 'last_name' => '', 'email' => '',
+        //     'street_address' => '', 'city' => '', 'zip' => '', 'phone' => '',
+        //     'state_id' => '', 'country_id' => '', 'user_id' => '',
+        //     'state' => (object) ['state_short_name' => ''],
+        // ];
+
+        $default = $this->defaultBoardMember();
 
         foreach ($chapterIds as $id) {
             $ch = $chapters->get($id);
@@ -531,12 +562,14 @@ class BaseChapterController extends Controller
             'boards.country',
         ])->whereIn('id', $chapterIds)->get()->keyBy('id');
 
-        $default = (object) [
-            'id' => null, 'first_name' => '', 'last_name' => '', 'email' => '',
-            'street_address' => '', 'city' => '', 'zip' => '', 'phone' => '',
-            'state_id' => '', 'country_id' => '', 'user_id' => '',
-            'state' => (object) ['state_short_name' => ''],
-        ];
+        // $default = (object) [
+        //     'id' => null, 'first_name' => '', 'last_name' => '', 'email' => '',
+        //     'street_address' => '', 'city' => '', 'zip' => '', 'phone' => '',
+        //     'state_id' => '', 'country_id' => '', 'user_id' => '',
+        //     'state' => (object) ['state_short_name' => ''],
+        // ];
+
+        $default = $this->defaultBoardMember();
 
         $result = [];
         foreach ($chapterIds as $id) {
@@ -567,12 +600,14 @@ class BaseChapterController extends Controller
             'boardsDisbanded.country',
         ])->whereIn('id', $chapterIds)->get()->keyBy('id');
 
-        $default = (object) [
-            'id' => null, 'first_name' => '', 'last_name' => '', 'email' => '',
-            'street_address' => '', 'city' => '', 'zip' => '', 'phone' => '',
-            'state_id' => '', 'country_id' => '', 'user_id' => '',
-            'state' => (object) ['state_short_name' => ''],
-        ];
+        // $default = (object) [
+        //     'id' => null, 'first_name' => '', 'last_name' => '', 'email' => '',
+        //     'street_address' => '', 'city' => '', 'zip' => '', 'phone' => '',
+        //     'state_id' => '', 'country_id' => '', 'user_id' => '',
+        //     'state' => (object) ['state_short_name' => ''],
+        // ];
+
+        $default = $this->defaultBoardMember();
 
         $result = [];
         foreach ($chapterIds as $id) {

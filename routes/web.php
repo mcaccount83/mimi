@@ -103,6 +103,16 @@ Route::get('/newinquirysuccess', [PublicController::class, 'viewNewInquiry'])->n
 Route::get('/grantlist', [PublicController::class, 'viewGrantList'])->name('public.grantlist');
 Route::get('/grantlist-pdf', [PDFController::class, 'generateGrantList'])->name('pdf.grantlist');
 Route::post('/grant-list-pdf', [PDFController::class, 'saveGrantList'])->name('pdf.generategrantlist');
+Route::get('/unsubscribe', [PublicController::class, 'showUnsubscribeConfirm'])
+    ->name('public.unsubscribe.confirm')
+    ->middleware('signed');
+
+Route::post('/unsubscribe', [PublicController::class, 'updateUnsubscribe'])
+    ->name('public.unsubscribe.process')
+    ->middleware('signed');
+
+Route::get('/unsubscribed', [PublicController::class, 'showUnsubscribed'])
+    ->name('public.unsubscribed');
 
 // UserControllert Routes...Board/Coord Login Required, Used for Board & Coordinator Layouts
 Route::middleware('auth')->group(function () {
@@ -217,6 +227,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/userreports/updateusercoord/{id}', [UserReportController::class, 'updateUserCoordInformation'])->name('userreports.updateusercoord');
     Route::get('/userreports/outgoingboard', [UserReportController::class, 'showOutgoingBoard'])->name('userreports.outgoingboard');
     Route::get('/userreports/disbandedboard', [UserReportController::class, 'showDisbandedBoard'])->name('userreports.disbandedboard');
+    Route::get('/userreports/subscribelist', [UserReportController::class, 'showSubscribeList'])->name('userreports.subscribelist');
 });
 
 // Resources Controller Routes...Coordinator Login Required
@@ -256,6 +267,7 @@ Route::middleware('auth')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::get('/inquiries/inquiries', [ChapterController::class, 'showChapterInquiries'])->name('chapters.chapinquiries');
     Route::get('/inquiries/inquirieszapped', [ChapterController::class, 'showZappedChapterInquiries'])->name('chapters.chapinquirieszapped');
+    Route::get('/inquiries/inquirynochapter', [InquiriesController::class, 'showInquiryNoChapter'])->name('inquiries.inquirynochapter');
     Route::get('/inquiries/inquiryapplication', [InquiriesController::class, 'showInquiryApplication'])->name('inquiries.inquiryapplication');
     Route::get('/inquiries/inquiryapplicationedit/{id}', [InquiriesController::class, 'editInquiryApplication'])->name('inquiries.editinquiryapplication');
     Route::post('/inquiries/inquiryapplicationupdate/{id}', [InquiriesController::class, 'updateInquiryApplication'])->name('inquiries.updateinquiryapplication');

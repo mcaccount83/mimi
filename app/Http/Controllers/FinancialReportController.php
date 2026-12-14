@@ -662,8 +662,11 @@ class FinancialReportController extends Controller implements HasMiddleware
             $cc_id = $baseQuery['cc_id'];
             $reviewerEmail = $baseQuery['reviewerEmail'];
 
-            $baseActiveBoardQuery = $this->baseChapterController->getActiveBoardDetails($chapterId);
-            $PresDetails = $baseActiveBoardQuery['PresDetails'];
+            // $baseActiveBoardQuery = $this->baseChapterController->getActiveBoardDetails($chapterId);
+            // $PresDetails = $baseActiveBoardQuery['PresDetails'];
+
+            $boardDetails = $this->baseChapterController->getBoardDetailsByStatus($chapterId, (int) $chapter->active_status);
+            $PresDetails = $boardDetails['PresDetails'];
 
             $mailData = array_merge(
                 $this->baseMailDataController->getChapterData($chDetails, $stateShortName),

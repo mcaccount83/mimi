@@ -71,7 +71,7 @@ members are automatically added. BoardList is open from August through May.
 
 All MOMS Club chapters have an International Coordinator assigned to help them.
 
-{{ $mailData['pcName'] }}
+{{ $mailData['pcName'] }}<br>
 @mailto($mailData['pcEmail'])
 
 She is there for anything that you need! Any questions you have or good news you want to share -- talk to her, she loves to hear from you!

@@ -86,6 +86,57 @@ class InquiriesController extends Controller implements HasMiddleware
         return view('coordinators.inquiries.inquiryapplication')->with($data);
     }
 
+    public function showInquiryNoChapter(Request $request): View
+    {
+        $user = $this->userController->loadUserInformation($request);
+        $coorId = $user['cdId'];
+        $confId = $user['confId'];
+        $regId = $user['regId'];
+        $positionId = $user['cdPositionId'];
+        $secPositionId = $user['cdSecPositionId'];
+
+        $checkStatuses = $this->baseConditionsController->getCheckboxStatuses();
+
+        // Use the appropriate query based on checkbox status
+        if ($checkStatuses[CheckboxFilterEnum::INTERNATIONAL]) {
+            $inquiryList = InquiryApplication::with('state', 'country')
+                ->orderByDesc('id')
+                ->get();
+        } elseif ($checkStatuses[CheckboxFilterEnum::INQUIRIES]) {
+            $inquiryList = InquiryApplication::with('state', 'country')
+                ->select('inquiry_application.*')  // Add this to be explicit about which columns
+                ->join('state', 'inquiry_application.state_id', '=', 'state.id')  // Also be explicit in join
+                ->where('state.conference_id', $confId)
+                ->orderByDesc('id')
+                ->get();
+        } elseif ($checkStatuses[CheckboxFilterEnum::INTERNATIONALINQUIRIES]) {
+            $inquiryList = InquiryApplication::with('state', 'country')
+                ->where(function ($query) {
+                    $query->where('available', '!=', 1)
+                        ->orWhereNull('available');
+                })
+                ->orderByDesc('id')
+                ->get();
+        } else {
+            $inquiryList = InquiryApplication::with('state', 'country')
+                ->select('inquiry_application.*')  // Add this to be explicit about which columns
+                ->join('state', 'inquiry_application.state_id', '=', 'state.id')  // Also be explicit in join
+                ->where('state.conference_id', $confId)
+                ->where(function ($query) {
+                    $query->where('available', '!=', 1)
+                        ->orWhereNull('available');
+                })
+                ->orderByDesc('inquiry_application.id')  // Specify which id
+                ->get();
+        }
+
+        $data = [
+            'inquiryList' => $inquiryList, 'checkStatuses' => $checkStatuses,
+        ];
+
+        return view('coordinators.inquiries.inquirynochapter')->with($data);
+    }
+
     /**
      *Edit Chapter EIN Notes
      */

@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Models\User;
 use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
@@ -9,16 +10,23 @@ use Illuminate\Mail\Mailables\Headers;
 use TeamTeaTime\Forum\Models\Post;
 use TeamTeaTime\Forum\Models\Thread;
 use TeamTeaTime\Forum\Models\Category;
+use App\Models\ForumCategorySubscription;
 
 class ForumNewPost extends BaseMailable
 {
+    public string $unsubscribeUrl;
+
     public function __construct(
-        public Post $post,
-        public Thread $thread,
-        public Category $category,
-        public string $authorNameWithPosition,
-        public string $type = 'reply',  // 'thread' or 'reply'
-    ) {}
+    public Post $post,
+    public Thread $thread,
+    public Category $category,
+    public string $authorNameWithPosition,
+    public string $recipientEmail,
+    public string $type = 'reply',
+    ) {
+        $this->unsubscribeUrl = ForumCategorySubscription::unsubscribeUrl($recipientEmail);
+        $this->onQueue('forum');
+    }
 
     public function envelope(): Envelope
     {
@@ -45,7 +53,10 @@ class ForumNewPost extends BaseMailable
     public function headers(): Headers
     {
         return new Headers(
-            text: ['X-Forum-Broadcast' => 'true'],
+            text: [
+                'X-Forum-Broadcast' => 'true',
+                'List-Unsubscribe' => "<{$this->unsubscribeUrl}>",
+            ],
         );
     }
 }

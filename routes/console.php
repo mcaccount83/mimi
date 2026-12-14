@@ -4,7 +4,8 @@ use Illuminate\Support\Facades\Schedule;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 
-Schedule::command('queue:work --stop-when-empty --tries=3 --timeout=50 --sleep=2 --max-jobs=10 --max-time=55')
+// Schedule::command('queue:work --stop-when-empty --tries=3 --timeout=50 --sleep=2 --max-jobs=10 --max-time=55')
+Schedule::command('queue:work --queue=default,forum --stop-when-empty --tries=3 --timeout=50 --sleep=2 --max-jobs=10 --max-time=55')
     ->everyMinute()
     ->withoutOverlapping(5)
     ->after(function () {
